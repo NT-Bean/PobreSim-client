@@ -62,9 +62,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3872862700cc54247887f452ba130fa3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4263172777541967165}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3872862700cc54247887f452ba130fa3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1394264220235587334}
   m_SourcePrefab: {fileID: 100100000, guid: 3872862700cc54247887f452ba130fa3, type: 3}
 --- !u!1 &3105390421031341457 stripped
 GameObject:
@@ -120,15 +117,3 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2534964839176971238, guid: 3872862700cc54247887f452ba130fa3, type: 3}
---- !u!114 &1394264220235587334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3105390421031341457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6795c668cf1ceac4583b4538736b8b0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrbitalTrajectoryManager
