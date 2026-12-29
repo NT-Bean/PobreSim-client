@@ -17,7 +17,7 @@ public class OrbitalTrajectoryHandler
 
     public double planetMu = 3.9870476 * Math.Pow(10, 14);
     public StateVectors stateVectors;
-    public OrbitalElements orbitalElements;
+    public OrbitalElements oe;
 
 
     public bool isDeterministic = false;
@@ -30,7 +30,7 @@ public class OrbitalTrajectoryHandler
 
         this.stateVectors = stateVectors;
 
-        orbitalElements.ComputeFromStateVectors(stateVectors, UniverseData.universalTime, planetMu);
+        oe = oe.ComputeFromStateVectors(stateVectors, UniverseData.universalTime, planetMu);
         // Debug.Log("copyright laws are comical bc wdym masquerade qaltz isnt in the " + orbitalElements.mu);
     }
 
@@ -42,7 +42,7 @@ public class OrbitalTrajectoryHandler
         rb.angularVelocity = Vector3.zero;
 
         // Debug.Log(stateVectors.position);
-        orbitalElements.ComputeFromStateVectors(stateVectors, UniverseData.universalTime, planetMu);
+        oe = oe.ComputeFromStateVectors(stateVectors, UniverseData.universalTime, planetMu);
         // Debug.Log(orbitalElements);
 
         //Debug.Log(orbitalElements.epoch);
@@ -59,6 +59,9 @@ public class OrbitalTrajectoryHandler
 
         isDeterministic = false;
     }
+
+    // DO NOT UNCOMMENT PLEASE
+    // THIS IS FROM THE DAYS WHEN THIS WAS A MONOBEHAVIOR
     //public static void Update()
     //{
     //    if(isDeterministic)

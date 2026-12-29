@@ -1385,6 +1385,7 @@ GameObject:
   - component: {fileID: 4593264834851619358}
   - component: {fileID: 4593264834851619357}
   - component: {fileID: 4593264834851619360}
+  - component: {fileID: 4593264834851619361}
   m_Layer: 7
   m_Name: can
   m_TagString: Untagged
@@ -1468,6 +1469,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38df5f33ce3ccc744af0399a7d2c375c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::activeCraftHandler
+--- !u!114 &4593264834851619361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3816060349446068384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 590206cc6706739428ce959aa388d8d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestRocketSteer
+  torque: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using MathTools;
+using System.Diagnostics;
 using UnityEngine;
 
 public class OrbitalLine : MonoBehaviour
@@ -6,7 +7,7 @@ public class OrbitalLine : MonoBehaviour
     private LineRenderer lineRenderer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    int resolution = 64;
+    int resolution = 128;
 
     void Start()
     {
@@ -17,7 +18,8 @@ public class OrbitalLine : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        OrbitalComputation.OrbitalElements oe = PhysicsManager.oth.orbitalElements;
+        //Stopwatch time = Stopwatch.StartNew();
+        OrbitalComputation.OrbitalElements oe = PhysicsManager.oth.oe;
 
         Vector3[] points = new Vector3[resolution + 1];
 
@@ -26,6 +28,9 @@ public class OrbitalLine : MonoBehaviour
             points[i] = PhysicsManager.oth.stateVectors.DeterministicUpdate(oe, (i * oe.period) / resolution).position.ToVector3();
             //Debug.Log(i);
         }
+
+        //time.Stop();
+        //UnityEngine.Debug.Log("Trajectory compute time: " + time.Elapsed);
 
         lineRenderer.SetPositions(points);
     }

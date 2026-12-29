@@ -34,7 +34,7 @@ public class OrbitalComputation
             period = 2 * Math.PI * Math.Sqrt(Math.Pow(sma, 3) / mu);
         }
 
-        public /*static*/ void ComputeFromStateVectors(StateVectors stateVectors, double epoch, double mu)
+        public /*static*/ OrbitalElements ComputeFromStateVectors(StateVectors stateVectors, double epoch, double mu)
         {
             Doctor3 pos = stateVectors.position;
             Doctor3 vel = stateVectors.velocity;
@@ -42,9 +42,10 @@ public class OrbitalComputation
             //Stopwatch time = Stopwatch.StartNew();
             double distance = (pos /*- orbitingBodyPos*/).Magnitude();
 
-            //double radialVelocity = pos.Dot(vel) / distance;
+            double radialVelocity = pos.Dot(vel) / distance;
+
+            Doctor3 eccentricityVector = (1 / mu) * ( ( Math.Pow(vel.Magnitude(), 2) - ( mu / distance ) ) * pos - (distance * radialVelocity * vel));
             
-            Doctor3 eccentricityVector = ( ( (Math.Pow(vel.Magnitude(), 2)) / (mu) ) - ( (1) / (pos.Magnitude()) ) ) * pos - ( (pos.Dot(vel)) / (mu) ) * vel;
             double ecc = eccentricityVector.Magnitude();
 
             // UnityEngine.Debug.Log(stateVectors.position);
@@ -56,14 +57,24 @@ public class OrbitalComputation
             Doctor3 nodeLine = Doctor3.Cross(Doctor3.up, specificAngularMomentum);
             double nodeLineMagnitude = nodeLine.Magnitude();
 
-            double trueAnomaly = pos.Dot(vel) >= 0 ? Math.Acos(eccentricityVector.Dot(pos) / (ecc * distance)) : 2 * Math.PI - Math.Acos(eccentricityVector.Dot(pos) / (ecc * distance));
+            double trueAnomaly = radialVelocity >= 0 ? Math.Acos(eccentricityVector.Dot(pos) / (ecc * distance)) : 2 * Math.PI - Math.Acos(eccentricityVector.Dot(pos) / (ecc * distance));
             double eccentricAnomaly = Math.Atan2(Math.Sqrt(1 - (ecc * ecc)) * Math.Sin(trueAnomaly), 1 + (ecc * Math.Cos(trueAnomaly)));
 
             double sma = (distance * mu) / (2 * mu - Math.Pow(vel.Magnitude(), 2) * distance);
             double inc = Math.Acos(specificAngularMomentum.z / hMag);
-            double longAsc = specificAngularMomentum.y >= 0 ? Math.Acos(nodeLine.x / nodeLineMagnitude) : 2 * Math.PI - Math.Acos(nodeLine.x / nodeLineMagnitude);
-            double argPer = eccentricityVector.z >= 0 ? Math.Acos(nodeLine.Dot(eccentricityVector) / (nodeLineMagnitude * ecc)) : 2 * Math.PI - Math.Acos(nodeLine.Dot(eccentricityVector) / (nodeLineMagnitude * ecc));
+            double longAscPreQuadrant = Math.Acos(nodeLine.x / nodeLineMagnitude);
+            double longAsc = nodeLine.y >= 0 ? longAscPreQuadrant : (2 * Math.PI) - longAscPreQuadrant;
+            double argPerPreQuadrant = Math.Acos(nodeLine.Dot(eccentricityVector) / (nodeLineMagnitude * ecc));
+            double argPer = eccentricityVector.z >= 0 ? argPerPreQuadrant : 2 * Math.PI - argPerPreQuadrant;
             double manAtEpoch = Math.Atan2(Math.Sqrt(1 - ecc * ecc) * Math.Sin(trueAnomaly), ecc + Math.Cos(trueAnomaly)) - (ecc * ((Math.Sqrt(1 - ecc * ecc) * Math.Sin(trueAnomaly)) / (1 + (ecc * Math.Cos(trueAnomaly)))));
+
+            UnityEngine.Debug.Log($"nodeLine: {nodeLine}\n");
+            UnityEngine.Debug.Log("hMag: " + hMag);
+            UnityEngine.Debug.Log("inc: " + inc);
+            UnityEngine.Debug.Log("longAsc: " + longAsc);
+            UnityEngine.Debug.Log("ecc: " + ecc);
+            UnityEngine.Debug.Log("argPer: " + argPer);
+            UnityEngine.Debug.Log("trueAn: " + trueAnomaly);
 
             //time.Stop();
             //UnityEngine.Debug.Log("Orbital element compute time: " + time.Elapsed);
@@ -74,13 +85,14 @@ public class OrbitalComputation
             //UnityEngine.Debug.Log(argPer);
             //UnityEngine.Debug.Log(manAtEpoch);
 
-            this = new OrbitalElements(ecc, sma, inc, longAsc, argPer, manAtEpoch, mu, epoch);
-            // UnityEngine.Debug.Log(this);
+            OrbitalElements oe = new OrbitalElements(ecc, sma, inc, longAsc, argPer, manAtEpoch, mu, epoch);
+            UnityEngine.Debug.Log(oe);
+            return oe;
         }
 
         public override string ToString()
         {
-            return $"[ecc:{ecc},sma:{sma},inc:{inc},longAsc:{longAsc},argPer:{argPer},manAtEpoch:{manAtEpoch},mu:{mu},epoch:{epoch}]";
+            return $"OE[ecc:{ecc},sma:{sma},inc:{inc},longAsc:{longAsc},argPer:{argPer},manAtEpoch:{manAtEpoch},mu:{mu},epoch:{epoch}]";
         }
     }
 

@@ -28,7 +28,11 @@ public class PhysicsManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        oth = new OrbitalTrajectoryHandler(activeCraft, new StateVectors(new Doctor3(8000000.0, 0.0, 0.0), new Doctor3(0.0, 8000.0, 0.0))); // `Doctor3`s in StateVectors are in right handed coordinates
+
+        StateVectors testingStateVectors = new StateVectors(new Doctor3(-6045000, -3490000, 2500000), new Doctor3(-3457, 6618, 2533));
+        OrbitalElements testingOE = new OrbitalElements().ComputeFromStateVectors(testingStateVectors, 0, planetMu);
+
+        oth = new OrbitalTrajectoryHandler(activeCraft, new StateVectors(new Doctor3(0.0, 8000000.0, 0.0), new Doctor3(-8000.0, 0.0, 0.0))); // `Doctor3`s in StateVectors are in right handed coordinates
 
         // Debug.Log("what " + oth.stateVectors.position);
 
@@ -55,7 +59,7 @@ public class PhysicsManager : MonoBehaviour
         if (oth.isDeterministic)
         {
             oldStateVectors = oth.stateVectors;
-            oth.stateVectors = oth.stateVectors.DeterministicUpdate(oth.orbitalElements, UniverseData.universalTime);
+            oth.stateVectors = oth.stateVectors.DeterministicUpdate(oth.oe, UniverseData.universalTime);
             // Debug.Log("thawed pos: " + oth.stateVectors.position);
             //Debug.Log(UniverseData.universalTime);
         }
@@ -80,7 +84,7 @@ public class PhysicsManager : MonoBehaviour
 
             oth.stateVectors.NewtonianUpdate(planetMu, Time.fixedDeltaTime * Time.timeScale);
 
-            oth.orbitalElements.ComputeFromStateVectors(oth.stateVectors, UniverseData.universalTime, planetMu);
+            oth.oe = oth.oe.ComputeFromStateVectors(oth.stateVectors, UniverseData.universalTime, planetMu);
 
             // Debug.Log(oth.orbitalElements);
         }

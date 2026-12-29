@@ -6,7 +6,7 @@ namespace MathTools
     using UnityEngine;
     using UnityEngine.Rendering;
 
-    // get it? like double, and vector, and a smashed them together so now it's do-ctor! ha! ha!
+    // get it? like double, and vector, and i smashed them together so now it's do-ctor! ha! ha!
     public class Doctor3
     {
         public double x;

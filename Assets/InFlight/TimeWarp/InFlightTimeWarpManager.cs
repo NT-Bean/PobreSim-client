@@ -42,26 +42,12 @@ public class InFlightTimeWarpManager : MonoBehaviour
             currentWarpIndex -= 1;
 
             if (currentWarpIndex <= 0)
-            {
-                currentWarpIndex = 0;
-                // Time.timeScale = 1;
-
-                if(!isPhysicsWarp)
-                {
-                    currentWarpAmount = standardWarpSteps[currentWarpIndex];
-                    PhysicsManager.oth.SwitchToRecursive();
-                    return;
-                }
-                else
-                {
-                    currentWarpAmount = physicsWarpSteps[currentWarpIndex];
-                }
-
-                isPhysicsWarp = true;
-
-                Debug.Log("Warp off; time @ normal speed");
-            }
+                StopWarp();
         }
+
+        if (Input.GetKeyDown(KeyCode.Slash))
+            StopWarp();
+
 
         if (isPhysicsWarp)
         {
@@ -78,5 +64,26 @@ public class InFlightTimeWarpManager : MonoBehaviour
             Debug.Log("Current warp amount: " + currentWarpAmount);
         }
 
+    }
+
+    void StopWarp()
+    {
+        currentWarpIndex = 0;
+        // Time.timeScale = 1;
+
+        if (!isPhysicsWarp)
+        {
+            currentWarpAmount = standardWarpSteps[currentWarpIndex];
+            PhysicsManager.oth.SwitchToRecursive();
+            return;
+        }
+        else
+        {
+            currentWarpAmount = physicsWarpSteps[currentWarpIndex];
+        }
+
+        isPhysicsWarp = true;
+
+        Debug.Log("Warp off; time @ normal speed");
     }
 }
